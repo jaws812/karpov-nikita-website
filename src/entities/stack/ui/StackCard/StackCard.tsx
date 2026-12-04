@@ -1,6 +1,7 @@
 import css from './StackCard.module.scss'
+import type { StackCardType } from '@/entities/stack/model/types'
 
-const StackCard = (props) => {
+const StackCard = (props: StackCardType) => {
   const { title, property } = props
 
   return (

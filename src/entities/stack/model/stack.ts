@@ -1,4 +1,6 @@
-export const stackItems = [
+import type { StackCardType } from '@/entities/stack/model/types'
+
+export const stackItems: StackCardType[] = [
   {
     title: 'Верстка',
     property: [
