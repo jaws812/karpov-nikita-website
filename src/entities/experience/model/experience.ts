@@ -1,4 +1,6 @@
-export const experienceItems = [
+import type { ExperienceType } from '@/entities/experience/model/types'
+
+export const experienceItems: ExperienceType[] = [
   {
     timeline: 'Август 2025 — настоящее время',
     title: 'Frontend-разработчик',

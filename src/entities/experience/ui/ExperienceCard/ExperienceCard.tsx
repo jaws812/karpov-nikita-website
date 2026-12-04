@@ -1,6 +1,7 @@
 import css from './ExperienceCard.module.scss'
+import type { ExperienceType } from '@/entities/experience/model/types'
 
-const ExperienceCard = (props) => {
+const ExperienceCard = (props: ExperienceType) => {
   const { timeline, title, organization, description } = props
 
   return (
