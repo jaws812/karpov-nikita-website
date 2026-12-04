@@ -1,14 +1,21 @@
 import css from './BurgerButton.module.scss'
 import clsx from 'clsx'
+import type { MouseEventHandler, Ref } from 'react'
 
-const BurgerButton = (props) => {
-  const { className, onClick, isActive, ref } = props
+interface BurgerButtonProps {
+  isActive: boolean
+  onClick: MouseEventHandler<HTMLButtonElement>
+  ref: Ref<HTMLButtonElement>
+}
+
+const BurgerButton = (props: BurgerButtonProps) => {
+  const { isActive, onClick, ref } = props
 
   const title = isActive ? 'Закрыть меню' : 'Открыть меню'
 
   return (
     <button
-      className={clsx(css.burgerButton, className, isActive && css.isActive)}
+      className={clsx(css.burgerButton, isActive && css.isActive)}
       type='button'
       title={title}
       aria-label={title}
