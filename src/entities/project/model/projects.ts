@@ -1,4 +1,6 @@
-export const projectItems = [
+import type { ProjectType } from '@/entities/project/model/types'
+
+export const projectItems: ProjectType[] = [
   {
     type: 'Портфолио',
     year: '2026',

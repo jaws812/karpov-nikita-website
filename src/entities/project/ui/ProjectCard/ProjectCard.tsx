@@ -1,8 +1,13 @@
 import css from './ProjectCard.module.scss'
 import Icon from '@/shared/ui/Icon'
 import { counter } from '@/shared/lib/counter'
+import type { ProjectType } from '@/entities/project/model/types'
 
-const ProjectCard = (props) => {
+interface ProjectCardProps extends ProjectType{
+  index: number
+}
+
+const ProjectCard = (props: ProjectCardProps) => {
   const { type, year, title, description, tools, note, links, index } = props
 
   return (
@@ -30,7 +35,7 @@ const ProjectCard = (props) => {
             ))}
           </ul>
           <div className={css.linksWrapper}>
-            {links?.length > 0 ? (
+            {links && links.length > 0 ? (
               links.map((link) => (
                 <a
                   className={css.links}
