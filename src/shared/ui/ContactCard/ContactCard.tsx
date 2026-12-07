@@ -2,7 +2,16 @@ import css from './ContactCard.module.scss'
 import clsx from 'clsx'
 import Icon from '@/shared/ui/Icon'
 
-const ContactCard = (props) => {
+interface ContactCardProps {
+  subtitle: string
+  title: string
+  isAccent?: boolean
+  href: string
+  name: string
+  size: number
+}
+
+const ContactCard = (props: ContactCardProps) => {
   const { subtitle, title, isAccent, href, name, size } = props
 
   return (
