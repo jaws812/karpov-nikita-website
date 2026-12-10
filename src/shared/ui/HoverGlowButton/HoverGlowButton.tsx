@@ -1,28 +1,33 @@
 import css from './HoverGlowButton.module.scss'
-import { useRef } from 'react'
+import { type ComponentProps, type MouseEvent, useRef } from 'react'
 import Button from '@/shared/ui/Button'
 import clsx from 'clsx'
 
-const HoverGlowButton = (props) => {
+type HoverGlowButtonProps = ComponentProps<typeof Button> & {
+  glowColor?: string
+  backgroundColor?: string
+  textColor?: string
+  hoverTextColor?: string
+}
+
+const HoverGlowButton = (props: HoverGlowButtonProps) => {
   const {
     children,
     className,
-    type = 'button',
-    href,
-    target,
-    isWide,
-    disabled = false,
     glowColor = 'var(--color-green-2)',
     backgroundColor = 'var(--color-black)',
     textColor = 'var(--color-white)',
     hoverTextColor = 'var(--color-white)',
-    onClick,
     ...rest
   } = props
 
-  const ref = useRef(null)
+  const ref = useRef<HTMLButtonElement | HTMLAnchorElement | null>(null)
 
-  const handleMouseMove = (e) => {
+  const isDisabled = rest.href === undefined && rest.disabled
+
+  const handleMouseMove = (
+    e: MouseEvent<HTMLButtonElement | HTMLAnchorElement>,
+  ) => {
     if (!ref.current) {
       return
     }
@@ -31,7 +36,7 @@ const HoverGlowButton = (props) => {
     ref.current.style.setProperty('--glow-y', `${e.clientY - rect.top}px`)
   }
 
-  const styleVars = {
+  const styleVars: Record<string, string> = {
     '--glow-color': glowColor,
     '--glow-bg': backgroundColor,
     '--glow-text': textColor,
@@ -40,17 +45,17 @@ const HoverGlowButton = (props) => {
 
   return (
     <Button
-      className={clsx(className, css.hoverGlowButton, disabled && css.disabled)}
-      type={type}
-      href={href}
-      target={target}
-      isWide={isWide}
-      ref={ref}
-      style={styleVars}
-      disabled={disabled}
-      onClick={onClick}
-      onMouseMove={handleMouseMove}
       {...rest}
+      className={clsx(
+        className,
+        css.hoverGlowButton,
+        isDisabled && css.disabled,
+      )}
+      ref={(element: HTMLButtonElement | HTMLAnchorElement | null) => {
+        ref.current = element
+      }}
+      style={styleVars}
+      onMouseMove={handleMouseMove}
     >
       <span className={css.glow} aria-hidden='true' />
       <span className={css.content}>{children}</span>

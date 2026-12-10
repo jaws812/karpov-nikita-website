@@ -1,6 +1,6 @@
 import css from './Button.module.scss'
 import clsx from 'clsx'
-import type { ComponentPropsWithoutRef, ReactNode } from 'react'
+import type { ComponentPropsWithRef, ReactNode } from 'react'
 
 interface ButtonDefaultProps {
   children: ReactNode
@@ -11,12 +11,12 @@ interface ButtonDefaultProps {
 
 type LinkProps = ButtonDefaultProps & {
   href: string
-} & Omit<ComponentPropsWithoutRef<'a'>, 'children' | 'className' | 'href'>
+} & Omit<ComponentPropsWithRef<'a'>, 'children' | 'className' | 'href'>
 
 type ButtonProps = ButtonDefaultProps & {
   href?: never
   type?: 'button' | 'submit' | 'reset'
-} & Omit<ComponentPropsWithoutRef<'button'>, 'children' | 'className' | 'type'>
+} & Omit<ComponentPropsWithRef<'button'>, 'children' | 'className' | 'type'>
 
 const Button = (props: LinkProps | ButtonProps) => {
   const { children, className, isWide, isSmall, ...rest } = props
