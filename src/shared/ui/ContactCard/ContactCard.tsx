@@ -1,13 +1,14 @@
 import css from './ContactCard.module.scss'
 import clsx from 'clsx'
 import Icon from '@/shared/ui/Icon'
+import type { IconItemsType } from '@/shared/ui/Icon/icons'
 
 interface ContactCardProps {
   subtitle: string
   title: string
   isAccent?: boolean
   href: string
-  name: string
+  name: keyof IconItemsType
   size: number
 }
 

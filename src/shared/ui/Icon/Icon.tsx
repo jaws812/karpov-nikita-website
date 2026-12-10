@@ -1,6 +1,12 @@
-import { svgItems } from './icons'
+import { type IconItemsType, svgItems } from './icons'
 
-const Icon = (props) => {
+interface IconProps {
+  className?: string
+  name: keyof IconItemsType
+  size?: number
+}
+
+const Icon = (props: IconProps) => {
   const { className, name, size = 24 } = props
   const { draw, viewBox } = svgItems[name]
 

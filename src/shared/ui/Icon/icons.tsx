@@ -1,4 +1,18 @@
-export const svgItems = {
+import React from 'react'
+
+type BodyInfoIcon = { draw: React.JSX.Element; viewBox: string }
+
+export interface IconItemsType {
+  arrowTopRight: BodyInfoIcon
+  arrowRight: BodyInfoIcon
+  arrowRightCard: BodyInfoIcon
+  telegram: BodyInfoIcon
+  email: BodyInfoIcon
+  document: BodyInfoIcon
+  github: BodyInfoIcon
+}
+
+export const svgItems: IconItemsType = {
   arrowTopRight: {
     draw: (
       <g strokeWidth='2' strokeMiterlimit='10'>
