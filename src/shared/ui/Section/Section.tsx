@@ -1,7 +1,16 @@
 import css from './Section.module.scss'
 import clsx from 'clsx'
+import type { ReactNode } from 'react'
 
-const Section = (props) => {
+interface SectionProps {
+  children: ReactNode
+  title: string
+  stepTitle: string
+  id: string
+  isSectionBodyFlex?: boolean
+}
+
+const Section = (props: SectionProps) => {
   const { children, title, stepTitle, id, isSectionBodyFlex } = props
 
   return (
