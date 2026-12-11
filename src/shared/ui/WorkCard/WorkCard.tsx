@@ -1,7 +1,13 @@
 import css from './WorkCard.module.scss'
 import { counter } from '@/shared/lib/counter'
 
-const WorkCard = (props) => {
+interface WorkCardProps {
+  title: string
+  description: string
+  index: number
+}
+
+const WorkCard = (props: WorkCardProps) => {
   const { title, description, index } = props
 
   return (
