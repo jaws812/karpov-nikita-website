@@ -1,4 +1,6 @@
-export const workSteps = [
+import { WorkStepType } from './types'
+
+export const workSteps: WorkStepType[] = [
   {
     title: 'В команде',
     description:
