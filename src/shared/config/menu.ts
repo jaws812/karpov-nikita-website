@@ -1,4 +1,6 @@
-export const menu = [
+import type { MenuType } from '@/shared/config/types'
+
+export const menu: MenuType[] = [
   {
     label: 'Обо мне',
     href: '#about',

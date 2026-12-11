@@ -8,8 +8,8 @@ import css from './Header.module.scss'
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false)
-  const burgerRef = useRef(null)
-  const menuRef = useRef(null)
+  const burgerRef = useRef<HTMLButtonElement | null>(null)
+  const menuRef = useRef<HTMLElement | null>(null)
   const toggleMenu = () => {
     setIsOpen((prev) => !prev)
   }
@@ -38,7 +38,7 @@ const Header = () => {
 
   useEffect(() => {
     const laptopAboveQuery = window.matchMedia('(width > 1440px)')
-    const handleBreakpointChange = (event) => {
+    const handleBreakpointChange = (event: MediaQueryListEvent) => {
       if (event.matches) {
         setIsOpen(false)
       }
@@ -55,7 +55,7 @@ const Header = () => {
       return
     }
 
-    const handleKeyDown = (event) => {
+    const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setIsOpen(false)
         burgerRef.current?.focus()

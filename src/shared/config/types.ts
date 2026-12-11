@@ -22,3 +22,8 @@ export interface ContactType {
     iconSize: number
   }
 }
+
+export interface MenuType {
+  label: string
+  href: string
+}
