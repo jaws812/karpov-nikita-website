@@ -1,4 +1,6 @@
-export const cardItems = [
+import type { CardItemType } from '@/widgets/Footer/model/types'
+
+export const cardItems: CardItemType[] = [
   {
     subtitle: 'Telegram',
     title: '@josodo2xx',

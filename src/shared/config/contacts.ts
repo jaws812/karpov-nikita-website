@@ -1,4 +1,6 @@
-export const contacts = {
+import type { ContactType } from './types'
+
+export const contacts: ContactType = {
   telegram: {
     link: 'https://t.me/josodo2xx',
     name: 'telegram',
