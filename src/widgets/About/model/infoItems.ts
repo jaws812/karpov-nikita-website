@@ -1,4 +1,6 @@
-export const infoItems = [
+import type { InfoItemType } from './types'
+
+export const infoItems: InfoItemType[] = [
   {
     title: 'Город',
     description: 'Россия, Самара',

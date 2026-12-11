@@ -1,7 +1,8 @@
 import css from './Metric.module.scss'
+import type { MetricItemType } from '../../model/types'
 
-const MetricCard = (props) => {
-  const { description, subtitle, title } = props
+const MetricCard = (props: MetricItemType) => {
+  const { title, subtitle, description } = props
   return (
     <div className={css.item}>
       <dt>{description}</dt>

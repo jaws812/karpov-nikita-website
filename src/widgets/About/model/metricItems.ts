@@ -1,4 +1,6 @@
-export const metricItems = [
+import type { MetricItemType } from './types'
+
+export const metricItems: MetricItemType[] = [
   {
     title: '1+',
     subtitle: 'год',
